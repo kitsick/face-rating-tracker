@@ -3,6 +3,7 @@ Shared helpers for the Face Rating project (used by both train_rating.py and rat
 You normally never need to edit this file, except the TIERS list below if you want
 different cut-offs for Sub5 / STN / LTN / MTN / HTN / Chad.
 """
+import json
 import os
 import urllib.request
 import zipfile
@@ -24,6 +25,25 @@ TIERS = [
     (7.5, "HTN"),
     (99.0, "Chad"),
 ]
+
+def _load_tiers_from_settings(defaults):
+    """If settings.json exists, use its cut-offs instead of the defaults above."""
+    path = os.path.join(HERE, "settings.json")
+    if not os.path.exists(path):
+        return defaults
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            cutoffs = json.load(f)["tiers"]
+        loaded = sorted((float(v), str(k)) for k, v in cutoffs.items())
+        if not loaded:
+            raise ValueError("no tiers listed")
+        return loaded + [(99.0, "Chad")]
+    except Exception as err:  # noqa: BLE001
+        print(f"Could not read settings.json ({err}). Using the default tiers.")
+        return defaults
+
+
+TIERS = _load_tiers_from_settings(TIERS)
 
 
 def tier_for(score10):
