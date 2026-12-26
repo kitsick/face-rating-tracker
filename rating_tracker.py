@@ -30,7 +30,7 @@ DETECT_WIDTH = 640         # frame width used for fast face detection
 HOLD_SECONDS = 1.5         # keep last position this long if the face is lost
 RATE_EVERY_N_FRAMES = 4    # rate the face every N frames (saves CPU)
 SCORE_SMOOTHING = 0.25     # lower = steadier score, slower to react
-MALE_ONLY = True           # True = only rate faces that look male (project is for men)
+MALE_ONLY = False           # True = only rate faces that look male (project is for men)
 # ----------------------------------------------------------
 
 GREEN = (0, 255, 0)
