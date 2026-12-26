@@ -156,18 +156,25 @@ def main():
 
     tracker = Tracker(frame.shape[1], frame.shape[0], model)
     debug = False
-    print("Running. Press 'q' to quit, 'd' for the full-camera view.")
+    print("Running. Press 'q' to quit, 'd' for the full-camera view, 's' to save a screenshot.")
     while True:
         ok, frame = cap.read()
         if not ok:
             break
         frame = cv2.flip(frame, 1)
-        cv2.imshow("Face Rating Tracker", tracker.process(frame, debug))
+        view = tracker.process(frame, debug)
+        cv2.imshow("Face Rating Tracker", view)
         key = cv2.waitKey(1) & 0xFF
         if key == ord("q"):
             break
         if key == ord("d"):
             debug = not debug
+        if key == ord("s"):
+            folder = os.path.join(C.HERE, "screenshots")
+            os.makedirs(folder, exist_ok=True)
+            path = os.path.join(folder, time.strftime("shot_%Y%m%d_%H%M%S.png"))
+            cv2.imwrite(path, view)
+            print("Saved", path)
     cap.release()
     cv2.destroyAllWindows()
 
